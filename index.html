@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="V2 Cement – quality cement for strong, durable construction. Explore Suprimo and Portland Slag Cement.">
+  <meta name="theme-color" content="#142b83">
+  <title>V2 Cement | Mazbooti Ho, Kadam Aage</title>
+  <style>
+    :root {
+      --blue: #172c91;
+      --deep: #101d58;
+      --red: #e71920;
+      --orange: #f47721;
+      --ink: #17203b;
+      --muted: #65708a;
+      --paper: #f5f7fc;
+      --white: #fff;
+      --shadow: 0 18px 50px rgba(16, 29, 88, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: var(--deep); color: #fff; font-size: 13px; padding: 10px 0; }
+    .topbar .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); box-shadow: 0 3px 20px rgba(0,0,0,.06); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--blue); font-size: 28px; letter-spacing: -1px; }
+    .brand-mark { display: grid; place-items: center; width: 46px; height: 46px; color: #fff; background: var(--red); border-radius: 12px 12px 12px 3px; font-family: Georgia, serif; font-size: 24px; }
+    .brand small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 700; }
+    .nav-links a:hover { color: var(--red); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 21px; border-radius: 999px; font-weight: 800; background: var(--red); color: #fff; border: 0; cursor: pointer; transition: .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(231,25,32,.22); }
+    .btn-outline { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 28px; color: var(--blue); cursor: pointer; }
+    .hero { overflow: hidden; position: relative; color: #fff; background: linear-gradient(115deg, #101d58 0%, #172c91 58%, #f47721 145%); }
+    .hero:before { content: ""; position: absolute; width: 520px; height: 520px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; right: -100px; top: -230px; box-shadow: 0 0 0 45px rgba(255,255,255,.035), 0 0 0 95px rgba(255,255,255,.025); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; padding-top: 72px; padding-bottom: 72px; }
+    .eyebrow { color: #ffd34e; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 900; }
+    h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.04; margin: 16px 0; letter-spacing: -2px; }
+    .hero p { color: rgba(255,255,255,.82); font-size: 18px; line-height: 1.7; max-width: 570px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 28px; }
+    .hero .btn { background: #ffd32f; color: #101d58; }
+    .hero .btn-outline { color: #fff; border-color: rgba(255,255,255,.65); background: transparent; }
+    .hero-image { position: relative; display: flex; justify-content: center; align-items: center; }
+    .hero-image img { width: min(100%, 440px); max-height: 490px; object-fit: contain; filter: drop-shadow(0 25px 28px rgba(0,0,0,.3)); border-radius: 8px; }
+    .trust-strip { background: #fff; box-shadow: var(--shadow); position: relative; margin-top: -1px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; padding: 25px 0; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 800; color: var(--blue); }
+    .trust-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #fff2df; color: var(--orange); font-size: 21px; }
+    section { padding: 82px 0; }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 42px; }
+    .section-head .eyebrow { color: var(--red); }
+    h2 { color: var(--deep); font-size: clamp(30px, 4vw, 42px); margin: 12px 0; letter-spacing: -1px; }
+    .section-head p { color: var(--muted); line-height: 1.7; margin: 0; }
+    .products { background: var(--paper); }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .product-card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); display: grid; grid-template-columns: .85fr 1.15fr; min-height: 330px; }
+    .product-photo { background: #f0f2f8; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .product-photo img { width: 100%; height: 290px; object-fit: contain; }
+    .product-copy { padding: 30px 25px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+    .tag { display: inline-block; background: #fff0e5; color: #c65b13; padding: 7px 11px; border-radius: 99px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+    h3 { color: var(--deep); font-size: 25px; margin: 14px 0 10px; }
+    .product-copy p { color: var(--muted); line-height: 1.65; font-size: 14px; margin: 0 0 18px; }
+    .features { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .feature { border: 1px solid #e9edf7; border-radius: 18px; padding: 25px 20px; background: #fff; }
+    .feature .symbol { font-size: 28px; color: var(--orange); }
+    .feature h3 { font-size: 18px; margin: 12px 0 8px; }
+    .feature p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+    .brand-story { background: linear-gradient(120deg, #f5f7fc, #fff); }
+    .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
+    .story-image { background: #fff; padding: 14px; border-radius: 22px; box-shadow: var(--shadow); }
+    .story-image img { width: 100%; display: block; border-radius: 12px; }
+    .story-copy p { color: var(--muted); line-height: 1.8; }
+    .story-copy ul { padding-left: 20px; color: var(--ink); line-height: 2; font-weight: 700; }
+    .contact { background: var(--deep); color: #fff; }
+    .contact h2 { color: #fff; }
+    .contact .section-head p { color: rgba(255,255,255,.7); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; }
+    .contact-info { display: grid; gap: 18px; }
+    .contact-line { display: flex; gap: 14px; align-items: flex-start; color: rgba(255,255,255,.85); line-height: 1.6; }
+    .contact-line strong { display: block; color: #ffd34e; margin-bottom: 3px; }
+    .contact-form { background: #fff; border-radius: 20px; padding: 28px; color: var(--ink); }
+    .contact-form h3 { margin-top: 0; }
+    .field { margin: 14px 0; }
+    .field label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 7px; }
+    .field input, .field textarea, .field select { width: 100%; border: 1px solid #dce1ed; border-radius: 10px; padding: 13px 14px; font: inherit; outline: none; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); }
+    .field textarea { min-height: 95px; resize: vertical; }
+    .contact-form .btn { width: 100%; }
+    footer { background: #0b143e; color: rgba(255,255,255,.65); padding: 22px 0; font-size: 13px; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .hero-grid, .story-grid { grid-template-columns: 1fr; }
+      .hero-grid { text-align: center; gap: 28px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-image img { max-height: 380px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .topbar .container { justify-content: center; text-align: center; }
+      .nav { min-height: 66px; }
+      .brand { font-size: 23px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; background: #fff; padding: 18px 22px 24px; flex-direction: column; align-items: stretch; gap: 18px; box-shadow: 0 12px 20px rgba(0,0,0,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links .btn { text-align: center; }
+      .hero-grid { padding-top: 54px; padding-bottom: 48px; }
+      .hero p { font-size: 16px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 15px; }
+      section { padding: 60px 0; }
+      .product-card { grid-template-columns: 1fr; }
+      .product-photo img { height: 270px; }
+      .product-copy { padding: 24px; }
+      .features { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .feature { padding: 18px 14px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>V2 Cement – Mazbooti Ho, Kadam Aage</span>
+      <span>Customer Care: 1800 123 2521</span>
+    </div>
+  </div>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="#home" aria-label="V2 Cement home">
+        <span class="brand-mark">V₂</span>
+        <span>V2 CEMENT<small>STRONG FOUNDATIONS</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#products">Our Products</a>
+        <a href="#about">About V2</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a class="btn" href="#contact">Enquire Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Strength you can build on</div>
+          <h1>Mazbooti ho,<br><span style="color:#ffd34e">kadam aage.</span></h1>
+          <p>Build with confidence using V2 Cement. Explore our cement range for your construction needs and take the next step towards a stronger tomorrow.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#products">Explore Products</a>
+            <a class="btn btn-outline" href="#contact">Talk to Our Team</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="images/v2-suprimo-cement.webp" alt="V2 Suprimo Cement 50 kg bag">
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">✓</span><span>Built for strong foundations</span></div>
+        <div class="trust-item"><span class="trust-icon">▣</span><span>Product range for construction</span></div>
+        <div class="trust-item"><span class="trust-icon">⌂</span><span>Strength for every structure</span></div>
+      </div>
+    </div>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our cement range</div>
+          <h2>Choose the Right Cement for Your Build</h2>
+          <p>Explore the V2 cement products shown below. For product specifications and availability, please contact our team.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-photo"><img src="images/v2-suprimo-cement.webp" alt="V2 Suprimo Cement bag"></div>
+            <div class="product-copy">
+              <span class="tag">Cement • 50 kg</span>
+              <h3>V2 Suprimo Cement</h3>
+              <p>A V2 cement product for your construction requirements. Connect with us for technical details, dealer information and availability.</p>
+              <a class="btn" href="#contact">Enquire About This Product</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="images/v2-portland-slag-cement.webp" alt="V2 Suprimo Multi Roof Portland Slag Cement bag"></div>
+            <div class="product-copy">
+              <span class="tag">Portland Slag • 50 kg</span>
+              <h3>V2 Suprimo Multi Roof</h3>
+              <p>Portland Slag Cement. Contact our team for product information, usage guidance and local availability.</p>
+              <a class="btn" href="#contact">Enquire About This Product</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The V2 promise</div>
+          <h2>A Stronger Start to Every Project</h2>
+          <p>Choose a cement partner that helps you move forward with confidence. Get in touch for the right product information for your project.</p>
+        </div>
+        <div class="features">
+          <div class="feature"><div class="symbol">▰</div><h3>Construction Ready</h3><p>Cement options for a variety of building requirements.</p></div>
+          <div class="feature"><div class="symbol">⌂</div><h3>Home to High-Rise</h3><p>Discuss the suitable product for your construction project.</p></div>
+          <div class="feature"><div class="symbol">✓</div><h3>Product Information</h3><p>Ask our team for specifications and product guidance.</p></div>
+          <div class="feature"><div class="symbol">☎</div><h3>Customer Support</h3><p>Reach out to our customer care team for assistance.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-story" id="about">
+      <div class="container story-grid">
+        <div class="story-image"><img src="images/v2-brand-poster.webp" alt="V2 Cement brand poster with the tagline Mazbooti ho, kadam aage"></div>
+        <div class="story-copy">
+          <div class="eyebrow">Think Cement. Think V2.</div>
+          <h2>Strength that moves you forward</h2>
+          <p>V2 Cement's message is simple: “मजबूती हो, कदम आगे।” We aim to help customers find the right cement product for their construction needs.</p>
+          <ul>
+            <li>Explore the V2 cement range</li>
+            <li>Ask for product and dealer information</li>
+            <li>Connect with customer care for assistance</li>
+          </ul>
+          <a class="btn" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">We are here to help</div>
+          <h2>Talk to the V2 Cement Team</h2>
+          <p>Send an enquiry about products, dealership or availability. Our team can get back to you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-line"><span>☎</span><div><strong>Customer Care</strong>1800 123 2521</div></div>
+            <div class="contact-line"><span>✉</span><div><strong>Email</strong>contact@v2cement.com</div></div>
+            <div class="contact-line"><span>⌖</span><div><strong>Website</strong>www.v2cement.com</div></div>
+            <p style="color:rgba(255,255,255,.6);font-size:13px;line-height:1.7">For current product details, dealer locations and availability, please contact the company directly.</p>
+          </div>
+          <form class="contact-form" onsubmit="sendEnquiry(event)">
+            <h3>Send an Enquiry</h3>
+            <div class="field"><label for="name">Your Name</label><input id="name" name="name" required placeholder="Enter your name"></div>
+            <div class="field"><label for="phone">Mobile Number</label><input id="phone" name="phone" required inputmode="tel" placeholder="Enter your mobile number"></div>
+            <div class="field"><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>V2 Suprimo Cement</option><option>V2 Suprimo Multi Roof</option><option>Dealership / Distribution</option><option>Other enquiry</option></select></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us about your requirement"></textarea></div>
+            <button class="btn" type="submit">Submit Enquiry</button>
+            <p id="form-note" style="font-size:12px;color:#65708a;line-height:1.5;margin-bottom:0">Demo form: connect this form to your email, CRM or backend before publishing.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> V2 Cement. All rights reserved.</span>
+      <span>Think Cement. Think V2.</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function sendEnquiry(event) {
+      event.preventDefault();
+      const form = event.target;
+      const data = new FormData(form);
+      const message = `V2 Cement Enquiry%0AName: ${encodeURIComponent(data.get('name'))}%0AMobile: ${encodeURIComponent(data.get('phone'))}%0AInterested in: ${encodeURIComponent(data.get('interest'))}%0AMessage: ${encodeURIComponent(data.get('message') || '')}`;
+      // Opens the visitor's email app. Replace with a secure backend endpoint for production.
+      window.location.href = `mailto:contact@v2cement.com?subject=Website%20Enquiry&body=${message}`;
+      document.getElementById('form-note').textContent = 'Your email app should open with the enquiry details. For automatic submissions, connect a backend form service.';
+    }
+  </script>
+</body>
+</html>
